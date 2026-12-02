@@ -10,4 +10,4 @@ requires-python = ">=3.8"
 dependencies = []
 
 [tool.setuptools]
-py-modules = ["capris"]
+py-modules = ["rapris"]
