@@ -75,7 +75,7 @@ def wait(tm):
     time.sleep(tm)    
 def coll(_self):
     for obj in _map:
-        if [obj.x, obj.y] == [_self.x, _self.y]:
+        if [obj.x, obj.y] == [_self.x, _self.y] and _self != obj:
             return obj
     return False
 class obj:
