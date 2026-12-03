@@ -1,3 +1,68 @@
+# ubdate
+from pathlib import Path
+import subprocess
+import sys
+import urllib.error
+import urllib.request
+
+REMOTE_VERSION_URLS = [
+    "https://raw.githubusercontent.com/cashabash/Capris-lib-text-engine-/main/version.txt",
+    "https://raw.githubusercontent.com/cashabash/Capris-lib-text-engine-/master/version.txt",
+]
+REPO_URL = "git+https://github.com/cashabash/Capris-lib-text-engine-.git"
+PACKAGE_NAME = "capris"
+LOCAL_VERSION_FILE = Path(__file__).with_name("version.txt")
+
+
+def get_remote_version() -> str | None:
+    for url in REMOTE_VERSION_URLS:
+        try:
+            with urllib.request.urlopen(url, timeout=10) as resp:
+                return resp.read().decode("utf-8").strip()
+        except urllib.error.URLError:
+            continue
+    return None
+
+
+def get_local_version() -> str:
+    if LOCAL_VERSION_FILE.exists():
+        return LOCAL_VERSION_FILE.read_text(encoding="utf-8").strip()
+    return ""
+
+
+def update_library() -> None:
+    subprocess.run(
+        [sys.executable, "-m", "pip", "uninstall", "-y", PACKAGE_NAME],
+        check=False,
+    )
+    subprocess.run(
+        [sys.executable, "-m", "pip", "install", "--no-cache-dir", "--force-reinstall", REPO_URL],
+        check=True,
+    )
+
+
+def check_and_update() -> bool:
+    remote_ver = get_remote_version()
+    if not remote_ver:
+        print("Не вдалося отримати version.txt з GitHub.")
+        return False
+
+    local_ver = get_local_version()
+    if remote_ver == local_ver:
+        print(f"Версія актуальна ({local_ver}). Оновлення не потрібне.")
+        return False
+
+    print(f"Знайдено нову версію: {remote_ver} (поточна: {local_ver or 'немає'}). Оновлюю...")
+    update_library()
+    LOCAL_VERSION_FILE.write_text(remote_ver + "\n", encoding="utf-8")
+    print("Оновлення завершено.")
+    return True
+
+
+if __name__ == "__main__":
+    check_and_update()
+    
+
 ## API ##
 # import capris - import the lib
 # root = capris.Cp(x, y, empty) - exemple x = 5 and empty "#" and y = 1: #####
