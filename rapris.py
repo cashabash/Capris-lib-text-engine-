@@ -12,7 +12,9 @@
 # rapris.sign(tx, tm, _end) - typewriter print tx in tm sec with end
 # rapris.menu([list], text_before) - menu and return (item, index)
 # rapris.clear() - clear all
-# rapris.wait(tm) _ wait a tm
+# rapris.wait(tm) - wait a tm
+# rapris.coll(target) - return or False or touched onj
+# rapris.correct_coll(target, target2): - return True or False
 
 import time
 import os
@@ -83,7 +85,7 @@ def coll(_self):
     return False
 def corect_coll(_self, obj):
     if [obj.x, obj.y] == [_self.x, _self.y]:
-            return obj
+            return True
     return False
 class obj:
         def __init__(self, x=0, y=0, l="@"):
