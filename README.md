@@ -3,7 +3,7 @@
 # version saved in version.txt
 # API:
 import rapris - import the lib
-root = rapris.Rap(x, y, empty) - exemple x = 5 and empty "#" and y = 1: #####
+root = rapris.Rap(x, y, empty) - exemple x = 5 and empty "#" and y = 1: ##### \n
 root have a .inf(second in tick, [list functions every tick]) - a infinity loop and start func with now tick
 in loop: coll func --> func every tick
 root.vis(before, after) - render map with text before and after
