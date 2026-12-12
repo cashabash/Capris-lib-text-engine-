@@ -98,7 +98,7 @@ class obj:
         def move(self, _x, _y):
             self.x += _x
             self.y += _y
-        def anim(self, root=Cp(), vis=[""], times="1", before="", after=""):
+        def anim(self, root=Rap(), vis=[""], times="1", before="", after=""):
             b_type = self.letter
             for anim in vis:
                 sym = anim[0]
