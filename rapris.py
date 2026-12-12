@@ -29,10 +29,11 @@ def sign(tx, tm=1, _end=""):
         time.sleep(tm / len(tx))
     print(tx, end=f" {_end}")
 class Rap:
-    def __init__(self, x=10, y=5, empty="#", bk=True):
+    def __init__(self, x=10, y=5, empty="#"):
         self.x = x
         self.y = y
         self.empty = empty
+        self.bk = True
         __empty = empty
     def map(self, x, y, empty=_empty):
         self.x = x
