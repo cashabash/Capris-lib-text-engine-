@@ -40,7 +40,7 @@ class Rap:
         self.empty = empty
     def inf(self, tick, l_func):
         wt = 0
-        while bk:
+        while self.bk:
             time.sleep(tick)
             wt += 1
             if len(_coll_map) > 0:
@@ -83,7 +83,7 @@ def coll(_self):
         if [obj.x, obj.y] == [_self.x, _self.y] and _self != obj:
             return obj
     return False
-def corect_coll(_self, obj):
+def correct_coll(_self, obj):
     if [obj.x, obj.y] == [_self.x, _self.y]:
             return True
     return False
@@ -98,15 +98,6 @@ class obj:
         def move(self, _x, _y):
             self.x += _x
             self.y += _y
-        def anim(self, root=Rap(), vis=[""], times="1", before="", after=""):
-            b_type = self.letter
-            for anim in vis:
-                sym = anim[0]
-                self.letter = sym
-                Cp.vis(before, after)
-                time.sleep(times)
-            self.letter = b_type    
-            root.vis(before, after)
 #
 def menu(List, text_before):
     clear()
@@ -126,13 +117,9 @@ def menu(List, text_before):
             print("Please number!")  
         clear()
         return List[ans], ans
-            
-if __name__ != "__main__":
-    print("---- CaprisREBORN ----")
-    wait(0.3)
-    clear()
+        
 if __name__ == "__main__":
-    root = Cp(y=1, empty="-")
+    root = Rap(y=1, empty="-")
     a = obj(l="55")
     def coca(tk):
         root.vis()
